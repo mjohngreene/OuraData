@@ -1,0 +1,24 @@
+# User unit: copy to ~/.config/systemd/user/ and enable with:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now oura-moon.service
+#
+# Paths are filled in by install-service.sh (OURADATA_URBIT_DIR).
+
+[Unit]
+Description=OuraData Urbit moon (tmux session @OURADATA_URBIT_DIR@)
+Documentation=file://@OURADATA_URBIT_DIR@/run-moon.sh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@OURADATA_URBIT_DIR@
+EnvironmentFile=-@OURADATA_URBIT_DIR@/.env
+ExecStart=@OURADATA_URBIT_DIR@/watch-moon.sh
+ExecStop=@OURADATA_URBIT_DIR@/stop-moon.sh
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target

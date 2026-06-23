@@ -1,0 +1,23 @@
+CREATE DATABASE oura;
+
+CREATE TABLE oura..sleep
+  (id @t, day @t, bedtime-start @t, bedtime-end @t,
+   total-sleep-duration @sd, efficiency @sd, type @t,
+   raw-json @t, synced-at @t)
+PRIMARY KEY (id);
+
+CREATE TABLE oura..daily-readiness
+  (id @t, day @t, score @sd, temperature-deviation @rd,
+   raw-json @t, synced-at @t)
+PRIMARY KEY (id);
+
+CREATE TABLE oura..daily-activity
+  (id @t, day @t, score @sd, steps @sd,
+   active-calories @sd, total-calories @sd,
+   raw-json @t, synced-at @t)
+PRIMARY KEY (id);
+
+CREATE TABLE oura..sync-metadata
+  (data-type @t, last-sync-date @t, last-sync-at @t,
+   last-batch-count @ud, last-backfill-at @t)
+PRIMARY KEY (data-type);

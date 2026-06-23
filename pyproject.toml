@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oura-sync"
+version = "0.1.0"
+description = "CLI tool to sync Oura Ring data via API v2"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+oura-sync = "oura_sync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oura_sync*"]
+
+[project.optional-dependencies]
+dev = []

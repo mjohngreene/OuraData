@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.ouradata.oura-moon</string>
+	<key>Comment</key>
+	<string>OuraData Urbit moon in tmux (headless LaunchDaemon)</string>
+	<key>UserName</key>
+	<string>@OURADATA_USER@</string>
+	<key>GroupName</key>
+	<string>staff</string>
+	<key>WorkingDirectory</key>
+	<string>@OURADATA_URBIT_DIR@</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>-lc</string>
+		<string>@OURADATA_URBIT_DIR@/watch-moon.sh</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>@OURADATA_HOME@</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>TMUX_TMPDIR</key>
+		<string>/tmp</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>@OURADATA_URBIT_DIR@/logs/oura-moon-watch.log</string>
+	<key>StandardErrorPath</key>
+	<string>@OURADATA_URBIT_DIR@/logs/oura-moon-watch.err.log</string>
+	<key>ThrottleInterval</key>
+	<integer>15</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+</dict>
+</plist>

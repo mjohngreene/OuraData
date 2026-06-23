@@ -1,0 +1,40 @@
+# Secrets and local config
+.env
+config/
+tokens.json
+oauth_state.json
+**/tokens.json
+**/oauth_state.json
+
+# Database and exports
+data/
+exports/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.envrc
+
+# Urbit moon pier and secrets
+urbit/.env
+urbit/*.key
+urbit/oura-moon/
+urbit/*-moon/
+urbit/logs/
+urbit/urbit
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
